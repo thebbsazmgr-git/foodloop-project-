@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodLoop – Share Surplus, Reduce Waste</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#home" class="logo">🌿 Food<span>Loop</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#donate" id="donateNav">Donate</a>
+      <a href="#available">Available Food</a>
+      <a href="#map">Map</a>
+      <a href="#about">About</a>
+
+      <a href="#login" id="loginBtn" class="btn btn-outline">Login</a>
+      <a href="#signup" id="signupBtn" class="btn">Sign Up</a>
+
+      <span id="userGreeting" style="display:none"></span>
+      <button id="logoutBtn" class="btn btn-outline" style="display:none">
+        Logout
+      </button>
+    </nav>
+  </header>
+
+
+  <!-- HOME / HERO -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Don't waste it. <br>Share it.</h1>
+
+      <p>
+        Food Loop connects people and businesses with surplus food
+        to those who need it, right in your neighbourhood.
+      </p>
+
+      <a href="#donate" class="btn btn-big">Donate Food</a>
+      <a href="#available" class="btn btn-big btn-outline">Find Food</a>
+    </div>
+  </section>
+
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <h2>How It Works</h2>
+
+    <div class="grid three">
+
+      <div class="card center">
+        <div class="icon">📝</div>
+        <h3>1. Post</h3>
+        <p>
+          Donors list surplus food with quantity, location,
+          price and expiry time.
+        </p>
+      </div>
+
+      <div class="card center">
+        <div class="icon">🤝</div>
+        <h3>2. Claim</h3>
+        <p>
+          Receivers browse available food and claim
+          the quantity they need.
+        </p>
+      </div>
+
+      <div class="card center">
+        <div class="icon">📱</div>
+        <h3>3. Pay & Collect</h3>
+        <p>
+          For priced food, receivers scan the donor's
+          payment QR. Free food requires no payment.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- IMPACT COUNTER -->
+  <section class="impact">
+    <div class="impact-box">
+      <h3 id="meals">1,250</h3>
+      <p>Meals Saved</p>
+    </div>
+
+    <div class="impact-box">
+      <h3 id="kg">480 kg</h3>
+      <p>Waste Avoided</p>
+    </div>
+
+    <div class="impact-box">
+      <h3 id="donors">85</h3>
+      <p>Active Donors</p>
+    </div>
+
+    <div class="impact-box">
+      <h3 id="receivers">210</h3>
+      <p>Receivers Helped</p>
+    </div>
+  </section>
+
+
+  <!-- DONATE FORM: DONOR ONLY -->
+  <section id="donate" class="section">
+    <h2>Donate Food</h2>
+
+    <form class="form-card" id="donateForm">
+
+      <label>Food Item
+        <input
+          type="text"
+          name="food"
+          placeholder="e.g. Veg biryani"
+          required
+        >
+      </label>
+
+      <label>Food Type
+        <select name="type" required>
+          <option value="">Select type</option>
+          <option>Cooked Meal</option>
+          <option>Bakery</option>
+          <option>Fruits &amp; Vegetables</option>
+          <option>Packaged Food</option>
+        </select>
+      </label>
+
+      <label>Quantity (servings)
+        <input
+          type="number"
+          name="quantity"
+          min="1"
+          placeholder="e.g. 20"
+          required
+        >
+      </label>
+
+      <label>Price per serving (Rs.)
+        <input
+          type="number"
+          name="price"
+          min="0"
+          value="0"
+          required
+        >
+      </label>
+
+      <!-- DONOR UPLOADS PAYMENT QR HERE -->
+      <label>Payment QR Code
+        <span class="muted">
+          Upload your eSewa, Khalti or Fonepay QR.
+          Required only for priced food.
+        </span>
+
+        <input
+          type="file"
+          id="qrUpload"
+          name="qr"
+          accept="image/png,image/jpeg,image/jpg,image/webp"
+        >
+      </label>
+
+      <label>Pickup Location
+        <input
+          type="text"
+          name="location"
+          placeholder="e.g. Baneshwor, Kathmandu"
+          required
+        >
+      </label>
+
+      <label>Expiry / Best Before
+        <input
+          type="datetime-local"
+          name="expiry"
+          required
+        >
+      </label>
+
+      <label>Notes (optional)
+        <textarea
+          name="notes"
+          rows="3"
+          placeholder="Allergens, packaging, contact instructions..."
+        ></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-big">
+        Post Donation
+      </button>
+
+    </form>
+  </section>
+
+
+  <!-- AVAILABLE FOOD -->
+  <section id="available" class="section alt">
+    <h2>Available Food</h2>
+
+    <div class="filters">
+
+      <input
+        type="search"
+        id="searchBox"
+        placeholder="🔍 Search by food or location..."
+      >
+
+      <select id="typeFilter">
+        <option value="">All Types</option>
+        <option>Cooked Meal</option>
+        <option>Bakery</option>
+        <option>Fruits &amp; Vegetables</option>
+        <option>Packaged Food</option>
+      </select>
+
+      <select id="locationFilter">
+        <option value="">All Locations</option>
+        <option>Baneshwor</option>
+        <option>Thamel</option>
+        <option>Patan</option>
+        <option>Bhaktapur</option>
+      </select>
+
+    </div>
+
+    <div class="grid three" id="foodList"></div>
+  </section>
+
+
+  <!-- MAP VIEW -->
+  <section id="map" class="section">
+    <h2>Pickup Points Map</h2>
+
+    <div class="map-wrap">
+      <iframe
+        title="Pickup map"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=85.28%2C27.65%2C85.40%2C27.75&layer=mapnik"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <p class="muted center">
+      Markers for each donation will be added later with Leaflet.js.
+    </p>
+  </section>
+
+
+  <!-- ABOUT & CONTACT -->
+  <section id="about" class="section alt">
+    <h2>About &amp; Contact</h2>
+
+    <div class="grid two">
+
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>
+          A huge amount of good food is thrown away every day
+          while many people go hungry. Food Loop closes that gap
+          by making it easy to share surplus food with people
+          who need it, so food stays in the loop instead of going to waste.
+        </p>
+      </div>
+
+      <form class="form-card" id="contactForm">
+        <h3>Contact Us</h3>
+
+        <label>Name
+          <input type="text" required>
+        </label>
+
+        <label>Email
+          <input type="email" required>
+        </label>
+
+        <label>Message
+          <textarea rows="4" required></textarea>
+        </label>
+
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- LOGIN MODAL -->
+  <div id="login" class="modal">
+    <div class="modal-box">
+
+      <a href="#home" class="close">✕</a>
+      <h2>Welcome Back</h2>
+
+      <form id="loginForm">
+
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+
+        <label>Password
+          <input type="password" name="password" required>
+        </label>
+
+        <label>Login as
+          <select name="role" required>
+            <option value="donor">Donor</option>
+            <option value="receiver">Receiver</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn btn-big">Login</button>
+
+      </form>
+
+      <p class="muted center">
+        No account? <a href="#signup">Sign up</a>
+      </p>
+
+    </div>
+  </div>
+
+
+  <!-- SIGNUP MODAL -->
+  <div id="signup" class="modal">
+    <div class="modal-box">
+
+      <a href="#home" class="close">✕</a>
+      <h2>Create Account</h2>
+
+      <form id="signupForm">
+
+        <label>Full Name / Organisation
+          <input type="text" name="name" required>
+        </label>
+
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+
+        <label>Phone
+          <input type="tel" name="phone" required>
+        </label>
+
+        <label>Password
+          <input type="password" name="password" minlength="6" required>
+        </label>
+
+        <label>I am a
+          <select name="role" required>
+            <option value="donor">Donor</option>
+            <option value="receiver">Receiver</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn btn-big">Sign Up</button>
+
+      </form>
+
+      <p class="muted center">
+        Already registered? <a href="#login">Login</a>
+      </p>
+
+    </div>
+  </div>
+
+
+  <!-- PAYMENT QR MODAL: RECEIVER ONLY -->
+  <div id="qr" class="modal">
+    <div class="modal-box center">
+
+      <a href="#available" class="close">✕</a>
+
+      <h2>Pay the Donor</h2>
+
+      <!-- JavaScript will insert the donor's QR image here -->
+      <div class="qr-box" id="qrCode"></div>
+
+      <!-- JavaScript will display the total amount here -->
+      <h3 id="qrAmount"></h3>
+
+      <p class="muted">
+        Scan the donor's payment QR code to make your payment.
+      </p>
+
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>
+      © 2026 Food Loop · A college project · Reduce waste, feed people 🌱
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
